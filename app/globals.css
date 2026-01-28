@@ -10,7 +10,8 @@ body {
   overflow-y: auto;
   height: 100%;
   width: 100%;
-  background: black;
+  background: #050508;
+  color: #FBFBFF;
 }
 
 h2 {
@@ -58,8 +59,11 @@ h2 {
   height: 100px;
   left: 0px;
   top: 0px;
-  background: #232329;
+  background: rgba(35, 35, 41, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 243, 255, 0.3);
   border-radius: 60px;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
 }
 
 .speech-bubble::after {
@@ -71,7 +75,7 @@ h2 {
   top: 95px;
   border-style: solid;
   border-width: 20px 20px 0 20px;
-  border-color: #232329 transparent transparent transparent;
+  border-color: rgba(35, 35, 41, 0.7) transparent transparent transparent;
   transform: translateX(15%) rotate(-135deg);
 }
 

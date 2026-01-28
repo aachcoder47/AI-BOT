@@ -169,13 +169,11 @@ const makeGradient = (
 };
 
 enum Color {
+  cyanNeon = "#00F3FFcc",
+  purpleNeon = "#7D00FFcc",
+  pinkNeon = "#FF00E5cc",
+  blueNeon = "#0066FFcc",
   springGreen = "#13ef93cc",
-  springGreenLight = "#b8f8d2cc",
-  eucalyptus = "#027a48cc",
-  rose = "#f185becc",
-  lavender = "#ba80f5cc",
-  chryslerBlue = "#3a00d3cc",
-  azure = "#149afbcc",
   transparent = "transparent",
 }
 
@@ -186,7 +184,7 @@ const lines: LineConfig[] = [
   {
     segments: [
       { pct: 0.42, color: Color.transparent },
-      { pct: 0.61, color: Color.rose },
+      { pct: 0.61, color: Color.pinkNeon },
     ],
     startAngle: 3.52,
     speedMultiplier: 1.21,
@@ -199,8 +197,8 @@ const lines: LineConfig[] = [
   },
   {
     segments: [
-      { pct: 0.28, color: Color.springGreen },
-      { pct: 0.62, color: Color.rose },
+      { pct: 0.28, color: Color.cyanNeon },
+      { pct: 0.62, color: Color.purpleNeon },
     ],
     startAngle: 1.59,
     speedMultiplier: 0.64,
@@ -213,8 +211,8 @@ const lines: LineConfig[] = [
   },
   {
     segments: [
-      { pct: 0.31, color: Color.eucalyptus },
-      { pct: 0.66, color: Color.chryslerBlue },
+      { pct: 0.31, color: Color.blueNeon },
+      { pct: 0.66, color: Color.purpleNeon },
     ],
     startAngle: 2.86,
     speedMultiplier: 0.94,
@@ -227,9 +225,9 @@ const lines: LineConfig[] = [
   },
   {
     segments: [
-      { pct: 0.16, color: Color.chryslerBlue },
-      { pct: 0.62, color: Color.eucalyptus },
-      { pct: 0.75, color: Color.lavender },
+      { pct: 0.16, color: Color.purpleNeon },
+      { pct: 0.62, color: Color.cyanNeon },
+      { pct: 0.75, color: Color.pinkNeon },
     ],
     startAngle: 0.65,
     speedMultiplier: 1.23,
@@ -242,8 +240,8 @@ const lines: LineConfig[] = [
   },
   {
     segments: [
-      { pct: 0.02, color: Color.springGreen },
-      { pct: 0.8, color: Color.azure },
+      { pct: 0.02, color: Color.cyanNeon },
+      { pct: 0.8, color: Color.blueNeon },
     ],
     startAngle: 6.19,
     speedMultiplier: 1.18,
@@ -258,7 +256,7 @@ const lines: LineConfig[] = [
     segments: [
       { pct: 0.2, color: Color.transparent },
       { pct: 0.47, color: Color.transparent },
-      { pct: 0.81, color: Color.springGreenLight },
+      { pct: 0.81, color: Color.cyanNeon },
     ],
     startAngle: 0.49,
     speedMultiplier: 0.51,
@@ -275,9 +273,9 @@ const LINE_COUNT = lines.length;
 const radiusOscillation = (shape: ShapeRef): number =>
   1 +
   (PULSE_SIZE_MULTIPLIER - 1) *
-    Math.sin((shape.current.time * pi(1)) / PULSE_PERIOD_SECONDS / 1000) *
-    lerp(1, 0, shape.current.deflation) *
-    lerp(1, 0.33, shape.current.focus);
+  Math.sin((shape.current.time * pi(1)) / PULSE_PERIOD_SECONDS / 1000) *
+  lerp(1, 0, shape.current.deflation) *
+  lerp(1, 0.33, shape.current.focus);
 
 const rollingAverage = (noise: number[], start: number): number => {
   const noiseWindow = noise.slice(start, start + CHATTER_WINDOW_SIZE);
@@ -315,15 +313,15 @@ const draw = (ctx: Context, shape: ShapeRef, last: number, now: number): void =>
       ctx,
       line.centerOffset,
       line.startAngle +
-        ((shape.current.time * pi(1)) / 1000 / AVERAGE_ROTATION_PERIOD_SECONDS) *
-          line.speedMultiplier,
+      ((shape.current.time * pi(1)) / 1000 / AVERAGE_ROTATION_PERIOD_SECONDS) *
+      line.speedMultiplier,
       line.segments,
     );
     crescent(
       ctx,
       line.centerOffset,
       (radius + line.radiusOffset * radius) *
-        lerp(1, FOCUS_SIZE_MULTIPLIER, easeInOutQuad(shape.current.focus)),
+      lerp(1, FOCUS_SIZE_MULTIPLIER, easeInOutQuad(shape.current.focus)),
       {
         depth: easeInOutQuad(shape.current.deflation),
         angle:
@@ -331,8 +329,8 @@ const draw = (ctx: Context, shape: ShapeRef, last: number, now: number): void =>
           pi(
             Math.sin(
               (shape.current.time * pi(1)) /
-                (ROCKING_PERIOD_SECONDS * SLEEP_SPEED_MULTIPLIER) /
-                1000,
+              (ROCKING_PERIOD_SECONDS * SLEEP_SPEED_MULTIPLIER) /
+              1000,
             ) / ROCKING_SWING_FRACTION,
           ),
       },

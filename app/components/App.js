@@ -21,7 +21,7 @@ const AnimationManager = dynamic(() => import("./AnimationManager"), {
 
 export const App = ({
   defaultStsConfig,
-  onMessageEvent = () => {},
+  onMessageEvent = () => { },
   requiresUserActionToInitialize = false,
   className = "",
 }) => {
@@ -432,7 +432,7 @@ export const App = ({
         onOrbClick={handleVoiceBotAction}
       />
       {!microphone ? (
-        <div className="text-base text-gray-25 text-center w-full">Loading microphone...</div>
+        <div className="text-base text-gray-25 text-center w-full animate-pulse">Initializing Audio Core...</div>
       ) : (
         <Fragment>
           {socketState === -1 && requiresUserActionToInitialize && (
@@ -441,7 +441,7 @@ export const App = ({
             </button>
           )}
           {socketState === 0 && (
-            <div className="text-base text-gray-25 text-center w-full">Loading Deepgram...</div>
+            <div className="text-base text-gray-25 text-center w-full animate-pulse">Syncing Neural Network...</div>
           )}
           {socketState > 0 && status === VoiceBotStatus.SLEEPING && (
             <div className="text-xl flex flex-col items-center justify-center mt-4 mb-10 md:mt-4 md:mb-10">

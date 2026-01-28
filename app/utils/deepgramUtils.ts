@@ -2,8 +2,16 @@ import { convertFloat32ToInt16, downsample } from "../utils/audioUtils";
 import nextConfig from "next.config.mjs";
 
 export const getAuthToken = async () => {
-  const result = await (await fetch(withBasePath("/api/authenticate"), { method: "POST" })).json();
+  const url = withBasePath("/api/authenticate");
+  const response = await fetch(url, { method: "POST" });
 
+  if (!response.ok) {
+    const errorText = await response.text();
+    console.error("Authentication failed:", response.status, response.statusText, errorText);
+    throw new Error(`Authentication failed with status ${response.status}`);
+  }
+
+  const result = await response.json();
   return result.access_token;
 };
 
@@ -104,8 +112,9 @@ export type DGMessage =
   | { type: "KeepAlive" };
 
 export const withBasePath = (path: string): string => {
-  const basePath = nextConfig.basePath || "/";
+  const basePath = nextConfig?.basePath || "/agent"; // Use /agent as default if nextConfig is not available
   if (path === "/") return basePath;
+  if (path.startsWith(basePath)) return path;
 
-  return basePath + path;
+  return `${basePath}${path}`.replace(/\/+/g, "/");
 };

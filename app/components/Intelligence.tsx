@@ -18,21 +18,21 @@ const enum BargeInState {
 
 const progressBargeInState =
   (newState: BargeInState) =>
-  (lastState: BargeInState): BargeInState => {
-    if (newState === BargeInState.AgentSpeaking) return BargeInState.AgentSpeaking;
-    if (newState === BargeInState.UserSpeaking) {
-      return lastState === BargeInState.AgentSpeaking
-        ? BargeInState.UserSpeaking
-        : BargeInState.Start;
-    }
-    if (newState === BargeInState.AgentStopped) {
-      return lastState === BargeInState.UserSpeaking
-        ? BargeInState.AgentStopped
-        : BargeInState.Start;
-    }
+    (lastState: BargeInState): BargeInState => {
+      if (newState === BargeInState.AgentSpeaking) return BargeInState.AgentSpeaking;
+      if (newState === BargeInState.UserSpeaking) {
+        return lastState === BargeInState.AgentSpeaking
+          ? BargeInState.UserSpeaking
+          : BargeInState.Start;
+      }
+      if (newState === BargeInState.AgentStopped) {
+        return lastState === BargeInState.UserSpeaking
+          ? BargeInState.AgentStopped
+          : BargeInState.Start;
+      }
 
-    return BargeInState.Start;
-  };
+      return BargeInState.Start;
+    };
 
 interface BarProps {
   color: string;
@@ -243,7 +243,7 @@ const Intelligence: FC = () => {
 
   if (hasBargedIn) {
     return (
-      <Bar onFadeOut={() => setHasBargedIn(false)} color="#fdb022">
+      <Bar onFadeOut={() => setHasBargedIn(false)} color="#00F3FF">
         Interruption Detected
       </Bar>
     );

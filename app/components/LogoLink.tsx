@@ -9,11 +9,11 @@ interface Props {
 const LogoLink: FC<Props> = ({ href }) => (
   <a className="flex items-center" href={href}>
     <Image
-      className="w-auto h-6 max-w-[12.5rem] sm:max-w-none"
-      src={withBasePath("/deepgram.svg")}
-      alt="Deepgram Logo"
-      width={0}
-      height={0}
+      className="w-auto h-12 max-w-[12.5rem] sm:max-w-none"
+      src={withBasePath("/logo.png")}
+      alt="Futuristic Bot Logo"
+      width={48}
+      height={48}
       priority
     />
   </a>

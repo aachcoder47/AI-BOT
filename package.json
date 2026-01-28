@@ -10,6 +10,7 @@
     "prettier": "prettier"
   },
   "dependencies": {
+    "@clerk/nextjs": "^6.36.10",
     "@deepgram/sdk": "^4.5.1",
     "@lottiefiles/react-lottie-player": "^3.5.3",
     "@react-hook/resize-observer": "^2.0.2",

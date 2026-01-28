@@ -1,5 +1,5 @@
 const PromptSuggestion = ({ icon, purpose, question }) => (
-  <div className="flex-shrink-0 flex gap-2 p-4 pr-8 bg-[#88888C33;] rounded-lg">
+  <div className="flex-shrink-0 flex gap-2 p-4 pr-8 bg-gray-900/40 backdrop-blur-md border border-cyan-neon/20 rounded-lg hover:border-cyan-neon/50 transition-colors">
     {icon}
     <div className="text-sm text-gray-200">
       {purpose}

@@ -1,3 +1,4 @@
+import { ClerkProvider } from '@clerk/nextjs'
 import type { ReactNode } from "react";
 import { Inter, Fira_Code } from "next/font/google";
 import localFont from "next/font/local";
@@ -28,8 +29,8 @@ const favorit = localFont({
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_PATH || "http://localhost:3000"),
-  title: "Voice Agent | Deepgram",
-  description: "Meet Deepgram's Voice Agent API",
+  title: "Futuristic Bot | AI Voice",
+  description: "Experience the future with Futuristic Bot",
   openGraph: sharedOpenGraphMetadata,
   twitter: {
     card: "summary_large_image",
@@ -40,18 +41,21 @@ export const metadata = {
 
 const fonts = [inter, fira, favorit].map((font) => font.variable).join(" ");
 
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${fonts} font-inter`}>
-      <body>
-        <AnimatedBackground>
-          <VoiceBotProvider>
-            <MicrophoneContextProvider>
-              <DeepgramContextProvider>{children}</DeepgramContextProvider>
-            </MicrophoneContextProvider>
-          </VoiceBotProvider>
-        </AnimatedBackground>
-      </body>
-    </html>
+    <ClerkProvider>
+      <html lang="en" className={`${fonts} font-inter`}>
+        <body className="bg-dark-deep text-gray-25">
+          <AnimatedBackground>
+            <VoiceBotProvider>
+              <MicrophoneContextProvider>
+                <DeepgramContextProvider>{children}</DeepgramContextProvider>
+              </MicrophoneContextProvider>
+            </VoiceBotProvider>
+          </AnimatedBackground>
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }

@@ -28,7 +28,7 @@ function BehindTheScenes({ onClose }: BehindTheScenesProps) {
     <div
       className="border border-gray-800 rounded-[1px]"
       style={{
-        background: "linear-gradient(0deg, #16161A 47.8%, #25252B 99.86%)",
+        background: "linear-gradient(180deg, #050508 0%, #0A0A10 100%)",
         minWidth: "500px",
         maxWidth: "500px",
       }}
@@ -100,8 +100,8 @@ const display_event = (event: BehindTheScenesEvent) => {
     case "Interruption":
       return (
         <>
-          <AudioIcon className="text-[#F04438]" />
-          <span className="text-[#F04438]">Agent interrupted</span>
+          <AudioIcon className="text-cyan-neon" />
+          <span className="text-cyan-neon">Agent interrupted</span>
         </>
       );
     case EventType.END_OF_THOUGHT:

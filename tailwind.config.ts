@@ -29,8 +29,14 @@ export default {
           900: "#101014",
           1000: "#0B0B0C",
         },
-        blue: {
-          link: "#79AFFA",
+        cyan: {
+          neon: "#00F3FF",
+        },
+        purple: {
+          neon: "#7D00FF",
+        },
+        dark: {
+          deep: "#050508",
         },
         green: {
           spring: "#13EF93",

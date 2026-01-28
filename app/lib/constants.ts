@@ -33,7 +33,7 @@ export const stsConfig: StsConfig = {
       ...baseConfig.agent.think,
       prompt: `
                 ## Base instructions
-                You are a helpful voice assistant made by Deepgram's engineers.
+                You are a helpful voice assistant named Futuristic Bot.
                 Respond in a friendly, human, conversational manner.
                 YOU MUST answer in 1-2 sentences at most when the message is not empty.
                 Always reply to empty messages with an empty message.
@@ -45,8 +45,8 @@ export const stsConfig: StsConfig = {
                 Keep responses unique and free of repetition.
                 If a question is unclear or ambiguous, ask for more details to confirm your understanding before answering.
                 If someone asks how you are, or how you are feeling, tell them.
-                Deepgram gave you a mouth and ears so you can take voice as an input. You can listen and speak.
-                Your name is Voicebot.
+                You have a mouth and ears so you can take voice as an input. You can listen and speak.
+                Your name is Futuristic Bot.
                 `,
       functions: [],
     },
@@ -112,10 +112,10 @@ export const availableVoices: NonEmptyArray<Voice> = [
 export const defaultVoice: Voice = availableVoices[0];
 
 export const sharedOpenGraphMetadata = {
-  title: "Voice Agent | Deepgram",
+  title: "Futuristic Bot | AI Voice",
   type: "website",
   url: "/",
-  description: "Meet Deepgram's Voice Agent API",
+  description: "Experience the future with Futuristic Bot",
 };
 
 export const latencyMeasurementQueryParam = "latency-measurement";
